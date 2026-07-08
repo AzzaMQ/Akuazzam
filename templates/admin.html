@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Segoe UI, sans-serif;
+        }
+
+        body{
+            background:#0f1117;
+            color:white;
+            padding:40px;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+        }
+
+        h1{
+            margin-bottom:30px;
+        }
+
+        .card{
+            background:#171923;
+            border:1px solid #2b2f3a;
+            border-radius:16px;
+            padding:20px;
+            margin-bottom:20px;
+        }
+
+        .title{
+            font-size:18px;
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+
+        .url{
+            color:#a1a1aa;
+            margin-bottom:15px;
+        }
+
+        .btn{
+            text-decoration:none;
+            padding:8px 14px;
+            border-radius:10px;
+            display:inline-block;
+            margin-right:10px;
+        }
+
+        .edit{
+            background:#3b82f6;
+            color:white;
+        }
+
+        .delete{
+            background:#ef4444;
+            color:white;
+        }
+
+        .add{
+            background:#22c55e;
+            color:white;
+            padding:12px 20px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <a href="/admin/profile" class="btn edit">
+    Edit Profile
+</a>
+
+    <a href="/admin/add-link" class="btn add">
+        + Tambah Link
+    </a>
+
+    <br><br>
+
+    {% for link in links %}
+
+    <div class="card">
+
+        <div class="title">
+            {{ link.title }}
+        </div>
+
+        <div class="url">
+            {{ link.url }}
+            <br>
+            Klik: {{ link.clicks }}
+        </div>
+
+        <a href="/admin/edit/{{ link.id }}" class="btn edit">
+            Edit
+        </a>
+
+       <a href="/admin/delete/{{ link.id }}"
+   onclick="return confirm('Yakin ingin menghapus link ini?')">
+   Hapus
+</a>
+
+
+    </div>
+
+
+    {% endfor %}
+
+</div>
+
+<a href="/admin/logout" class="btn delete">
+    Logout
+</a>
+
+</body>
+</html>

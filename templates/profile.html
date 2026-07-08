@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+
+    <style>
+
+        body{
+            background:#0f1117;
+            color:white;
+            font-family:Segoe UI,sans-serif;
+        }
+
+        .container{
+            max-width:700px;
+            margin:80px auto;
+        }
+
+        input,
+        textarea{
+
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+
+            background:#171923;
+            color:white;
+
+            border:1px solid #2b2f3a;
+            border-radius:10px;
+        }
+
+        textarea{
+            min-height:120px;
+        }
+
+        button{
+            background:#3b82f6;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Edit Profile</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Nama</label>
+
+        <input
+            type="text"
+            name="name"
+            value="{{ profile.name }}"
+            required
+        >
+
+        <label>Bio</label>
+
+        <label>Foto Profil</label>
+
+     <input
+     type="file"
+     name="photo"
+     >
+
+        <textarea
+            name="bio"
+            required
+        >{{ profile.bio }}</textarea>
+
+        <button type="submit">
+            Simpan
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

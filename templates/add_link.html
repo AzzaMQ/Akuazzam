@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Link</title>
+
+    <style>
+
+        body{
+            background:#0f1117;
+            color:white;
+            font-family:Segoe UI,sans-serif;
+        }
+
+        .container{
+            max-width:600px;
+            margin:80px auto;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border-radius:10px;
+            border:1px solid #2b2f3a;
+            background:#171923;
+            color:white;
+        }
+
+        button{
+            background:#3b82f6;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Tambah Link</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Nama Link</label>
+
+        <input
+            type="text"
+            name="title"
+            required
+        >
+
+        <label>URL</label>
+
+        <input
+            type="url"
+            name="url"
+            required
+        >
+
+<label>Glow Color</label>
+
+<input
+    type="color"
+    name="glow_color"
+    value="#3b82f6">
+
+
+        <label>Icon Link</label>
+
+        <input
+            type="file"
+            name="image"
+            accept="image/*"
+        >
+
+        <button type="submit">
+            Simpan
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
